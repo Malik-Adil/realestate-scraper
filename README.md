@@ -1,98 +1,200 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Real Estate Scraper
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
-
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+A NestJS-based web scraping service for extracting real estate property information from various websites using Puppeteer.
 
 ## Description
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+This application provides a REST API endpoint to scrape real estate property data from URLs. It extracts information such as property title, price, address, bedrooms, bathrooms, area, descriptions, and images.
 
-## Project setup
+## Features
 
+- 🏠 Extract real estate property data from web pages
+- 🖼️ Collect property images
+- 📍 Parse address and location information
+- 💰 Extract pricing information
+- 🛏️ Parse bedroom and bathroom counts
+- 📏 Extract property area/size information
+- 📝 Get property descriptions
+- 🔧 Built with NestJS and Puppeteer for reliable scraping
+
+## Prerequisites
+
+- Node.js (v18 or higher)
+- pnpm (recommended) or npm
+
+## Installation
+
+1. Clone the repository:
 ```bash
-$ pnpm install
+git clone <repository-url>
+cd realstate-scraper
 ```
 
-## Compile and run the project
-
+2. Install dependencies:
 ```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
+pnpm install
 ```
 
-## Run tests
+## Running the Application
 
+### Development Mode
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+# Start the application in development mode with hot reload
+pnpm run start:dev
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+### Production Mode
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+# Build the application
+pnpm run build
+
+# Start in production mode
+pnpm run start:prod
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+### Debug Mode
+```bash
+# Start with debugging enabled
+pnpm run start:debug
+```
 
-## Resources
+The application will start on `http://localhost:3000` by default.
 
-Check out a few resources that may come in handy when working with NestJS:
+## API Usage
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+### Scrape Real Estate Data
 
-## Support
+**Endpoint:** `POST /scrape`
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+**Request Body:**
+```json
+{
+  "url": "https://example-real-estate-site.com/property/123",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36" // optional
+}
+```
 
-## Stay in touch
+**Response:**
+```json
+{
+  "url": "https://example-real-estate-site.com/property/123",
+  "title": "Beautiful 3-Bedroom House",
+  "price": "$500,000",
+  "address": "123 Main Street, City, State",
+  "bedrooms": 3,
+  "bathrooms": 2,
+  "area": "1,500 sq ft",
+  "shortDescription": "Stunning family home with modern amenities",
+  "description": "This beautiful 3-bedroom house features...",
+  "images": [
+    "https://example.com/image1.jpg",
+    "https://example.com/image2.jpg"
+  ]
+}
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+## Example Usage
+
+### Using curl
+```bash
+curl -X POST http://localhost:3000/scrape \
+  -H "Content-Type: application/json" \
+  -d '{
+    "url": "https://example-real-estate-site.com/property/123"
+  }'
+```
+
+### Using JavaScript/Node.js
+```javascript
+const response = await fetch('http://localhost:3000/scrape', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({
+    url: 'https://example-real-estate-site.com/property/123'
+  })
+});
+
+const data = await response.json();
+console.log(data);
+```
+
+### Using Python
+```python
+import requests
+
+url = "http://localhost:3000/scrape"
+payload = {
+    "url": "https://example-real-estate-site.com/property/123"
+}
+
+response = requests.post(url, json=payload)
+data = response.json()
+print(data)
+```
+
+## Request Parameters
+
+| Parameter | Type | Required | Description |
+|-----------|------|----------|-------------|
+| `url` | string | Yes | The URL of the real estate property page to scrape |
+| `userAgent` | string | No | Custom user agent string for the browser request |
+
+## Response Fields
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `url` | string | The scraped URL |
+| `title` | string | Property title |
+| `price` | string | Property price |
+| `address` | string | Property address |
+| `bedrooms` | number | Number of bedrooms |
+| `bathrooms` | number | Number of bathrooms |
+| `area` | string | Property area/size |
+| `shortDescription` | string | Brief property description |
+| `description` | string | Detailed property description |
+| `images` | string[] | Array of property image URLs |
+
+## Testing
+
+```bash
+# Run unit tests
+pnpm run test
+
+# Run e2e tests
+pnpm run test:e2e
+
+# Run tests with coverage
+pnpm run test:cov
+```
+
+## Development
+
+```bash
+# Format code
+pnpm run format
+
+# Lint code
+pnpm run lint
+```
+
+## Error Handling
+
+The API returns appropriate HTTP status codes:
+- `200` - Success
+- `400` - Bad Request (missing or invalid URL)
+- `500` - Internal Server Error
+
+## Dependencies
+
+- **NestJS** - Progressive Node.js framework
+- **Puppeteer** - Headless Chrome automation
+- **class-validator** - Request validation
+- **class-transformer** - Object transformation
+- **helmet** - Security middleware
+- **@nestjs/throttler** - Rate limiting
 
 ## License
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+This project is licensed under the MIT License.
